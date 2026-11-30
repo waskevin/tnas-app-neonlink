@@ -1,10 +1,10 @@
 # NeonLink for TerraMaster TOS
 
-NeonLink  是面向 TerraMaster TOS 的应用说明与部署文档。
+NeonLink 是面向 TerraMaster TOS 的轻量级自托管书签服务说明。
 
 ## 应用简介
 
-NeonLink 是一个可在自有 NAS 上运行的容器应用。
+NeonLink 提供书签标签、搜索、自动图标与可定制背景，并使用 SQLite 保存数据。
 
 - 上游项目：https://github.com/AlexSciFier/neonlink
 - Docker 镜像：alexscifier/neonlink:v1.5.0
@@ -22,14 +22,14 @@ NeonLink 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name neonlink --restart unless-stopped -e TZ=Asia/Shanghai alexscifier/neonlink:v1.5.0
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+Web 界面映射到 NAS 宿主端口 `10623`（容器端口 `3333`）。书签数据与背景图片分别持久化到 `./data` 和 `./backgrounds`。
 
 ## 配置与数据
 
-- 配置项以官方镜像文档为准。
+- SQLite 数据目录为容器 `/app/data`，背景图片目录为 `/app/public/static/media/background`。
 - 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
 - 数据卷使用持久化目录，卸载时按用户选择保留或删除。
 

@@ -4,3 +4,8 @@ services:
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+    ports:
+      - "10623:3333"
+    volumes:
+      - ./data:/app/data
+      - ./backgrounds:/app/public/static/media/background
